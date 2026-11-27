@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singh Cyber Hygiene</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#05080d;
+            color:#fff;
+            overflow-x:hidden;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            width:700px;
+            height:700px;
+            background:radial-gradient(circle,#33d36f30,transparent 70%);
+            top:-200px;
+            right:-150px;
+            z-index:-1;
+        }
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 8%;
+            background:rgba(255,255,255,.03);
+            backdrop-filter:blur(12px);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo img{
+            height:55px;
+        }
+
+        .logo h2{
+            font-size:28px;
+            letter-spacing:2px;
+        }
+
+        .logo span{
+            color:#46d76b;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:white;
+            margin-left:30px;
+            font-weight:500;
+            transition:.3s;
+        }
+
+        nav a:hover{
+            color:#46d76b;
+        }
+
+        .hero{
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:90px 8%;
+            flex-wrap:wrap;
+        }
+
+        .hero-text{
+            max-width:600px;
+        }
+
+        .hero-text h1{
+            font-size:64px;
+            line-height:1.1;
+            margin-bottom:25px;
+        }
+
+        .hero-text h1 span{
+            color:#4de27a;
+        }
+
+        .hero-text p{
+            font-size:19px;
+            line-height:1.8;
+            color:#cfcfcf;
+            margin-bottom:35px;
+        }
+
+        .buttons{
+            display:flex;
+            gap:20px;
+        }
+
+        .btn{
+            padding:16px 35px;
+            text-decoration:none;
+            border-radius:40px;
+            font-weight:600;
+            transition:.4s;
+        }
+
+        .primary{
+            background:#39d06a;
+            color:black;
+        }
+
+        .primary:hover{
+            transform:translateY(-4px);
+            box-shadow:0 0 25px #39d06a;
+        }
+
+        .secondary{
+            border:2px solid #39d06a;
+            color:#39d06a;
+        }
+
+        .secondary:hover{
+            background:#39d06a;
+            color:black;
+        }
+
+        .hero-image img{
+            width:480px;
+            max-width:100%;
+            filter:drop-shadow(0 0 30px rgba(57,208,106,.4));
+        }
+
+        .section{
+            padding:80px 8%;
+        }
+
+        .title{
+            text-align:center;
+            font-size:42px;
+            margin-bottom:20px;
+        }
+
+        .title span{
+            color:#46d76b;
+        }
+
+        .subtitle{
+            text-align:center;
+            max-width:750px;
+            margin:auto;
+            color:#c8c8c8;
+            margin-bottom:60px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#0d141f;
+            padding:35px;
+            border-radius:18px;
+            border:1px solid rgba(255,255,255,.08);
+            transition:.4s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            border-color:#39d06a;
+            box-shadow:0 0 30px rgba(57,208,106,.2);
+        }
+
+        .icon{
+            font-size:45px;
+            margin-bottom:20px;
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#46d76b;
+        }
+
+        .card p{
+            color:#cfcfcf;
+            line-height:1.8;
+        }
+
+        .quote{
+            background:linear-gradient(135deg,#0b0f18,#12281b);
+            padding:70px 8%;
+            text-align:center;
+        }
+
+        .quote h2{
+            font-size:44px;
+            margin-bottom:20px;
+        }
+
+        .quote span{
+            color:#45db74;
+        }
+
+        .quote p{
+            font-size:20px;
+            color:#d7d7d7;
+        }
+
+        footer{
+            padding:40px;
+            text-align:center;
+            background:#070b10;
+            border-top:1px solid rgba(255,255,255,.08);
+            color:#aaa;
+        }
+
+        @media(max-width:900px){
+
+            .hero{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .buttons{
+                justify-content:center;
+            }
+
+            .hero-text h1{
+                font-size:48px;
+            }
+
+            .hero-image{
+                margin-top:60px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h2>SINGH <span>CYBER HYGIENE</span></h2>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Awareness</a>
+        <a href="#">Training</a>
+        <a href="#">Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>Strong Habits.<br><span>Stronger Future.</span></h1>
+
+        <p>
+            Cyber hygiene is the foundation of a secure digital life.
+            Stay proactive, protect your information, and build a safer
+            future through awareness, prevention, and responsible digital behavior.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#" class="btn primary">Get Started</a>
+
+            <a href="#" class="btn secondary">Learn More</a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="logo.png" alt="Cyber Shield">
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="title">Why <span>Cyber Hygiene</span> Matters</h2>
+
+    <p class="subtitle">
+        Simple daily security practices dramatically reduce cyber risks,
+        protect personal information, and strengthen organizational resilience.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">🛡️</div>
+
+            <h3>Stay Aware</h3>
+
+            <p>
+                Recognize phishing attacks, scams, fake websites, and suspicious online activities before they become threats.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🔒</div>
+
+            <h3>Protect Data</h3>
+
+            <p>
+                Use strong passwords, multi-factor authentication, and encryption to safeguard sensitive information.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🔄</div>
+
+            <h3>Keep Updated</h3>
+
+            <p>
+                Regular software updates patch vulnerabilities and keep your systems protected from evolving threats.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">👨‍💻</div>
+
+            <h3>Be Responsible</h3>
+
+            <p>
+                Every online action contributes to a secure digital environment for individuals and organizations alike.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="quote">
+
+    <h2>Be Proactive.<br>
+        Be Protected.<br>
+        <span>Be Future Ready.</span></h2>
+
+    <p>
+        Good Cyber Hygiene Isn't Optional — It's Essential.
+    </p>
+
+</section>
+
+<footer>
+
+    © 2026 Singh Cyber Hygiene • Secure Today, Safer Tomorrow
+
+</footer>
+
+</body>
+</html>

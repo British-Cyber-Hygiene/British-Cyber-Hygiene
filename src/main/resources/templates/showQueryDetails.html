@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show all Query Details</title>
+
+    <style>
+        header{
+            margin-top:1px;
+            background:white;
+            border-radius:20px;
+            padding:18px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.05);
+            flex-wrap: wrap;
+
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo-box{
+            width:45px;
+            height:45px;
+            background:#0f7776;
+            transform:rotate(45deg);
+            border-radius:4px;
+            position:relative;
+        }
+
+        .logo-box::after{
+            content:"";
+            position:absolute;
+            width:12px;
+            height:12px;
+            background:#f4c542;
+            border-radius:50%;
+            left:50%;
+            top:50%;
+            transform:translate(-50%,-50%);
+        }
+
+        .logo h2{
+            font-size:30px;
+            font-weight:700;
+            color:#0f6666;
+        }
+
+        .logo span{
+            display:block;
+            font-size:14px;
+            font-weight:500;
+        }
+
+        nav{
+            display:flex;
+            gap:35px;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:#345;
+            font-weight:500;
+        }
+
+        .btn{
+            background:#0f7776;
+            padding:14px 28px;
+            color:white;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #d9e9ed;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0f6b6b;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background: #0f6b6b;
+            color: white;
+        }
+
+        table th,
+        table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f1f5ff;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .open {
+            background: #28a745;
+        }
+
+        .pending {
+            background: #ffc107;
+            color: black;
+        }
+
+        .closed {
+            background: #dc3545;
+        }
+/*
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #1e3c72;
+        }*/
+        footer {
+            background: #0b2124;
+            color: #cbd5e1;
+            padding: 56px 32px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #b9cfd4;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #2d5a5f;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .nav-inner {
+                flex-direction: column;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .cta-section {
+                padding: 40px 24px;
+            }
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+        :root {
+            --brand: #0F6B6B;
+            --light: #f0f8f8;
+            --dark: #0a4a4a;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(15, 107, 107, 0.15);
+            border-top: 5px solid var(--brand);
+        }
+        h2 { color: var(--brand); }
+        .query-box {
+            background: #e6f2f2;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            border-left: 4px solid var(--brand);
+            border-radius: 4px;
+        }
+        .hidden { display: none; }
+        .unauthorised { color: #b33; }
+        button {
+            background: #0f6b6b;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        button:hover { background: var(--dark); }
+        input {
+            padding: 0.6rem;
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<header>
+
+    <div class="logo">
+
+        <div class="logo-box"></div>
+
+        <div>
+
+            <h2>SINGH</h2>
+            <span>CYBER HYGIENE</span>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/addQuery">Home</a>
+        <a href="/services">Services</a>
+        <a href="/awareness">Awareness</a>
+        <!--<a href="#">Resources</a>-->
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+    </nav>
+
+    <a href="/contact" class="btn">Get Started</a>
+
+</header>
+<br>
+<body>
+
+<div class="container">
+    <h2>Your Personal Queries</h2>
+
+    <!-- Step 1: User enters email to verify -->
+    <div id="emailCheckSection">
+        <p>Please enter your registered email to view your queries:</p>
+        <input type="email" id="userEmailInput" placeholder="yourname@example.com">
+        <br>
+        <button onclick="checkEmail()">View My Queries</button>
+    </div>
+
+    <!-- Step 2: Show ONLY if email matches → Personal content -->
+    <div id="userQueries" class="hidden">
+        <h3>Welcome, <span id="displayEmail"></span> 👋</h3>
+        <p>Here are your submitted queries and our responses:</p>
+
+        <div class="query-box">
+            <strong>Query #1 — 05 Sep 2026:</strong>
+            <p>How does your 350£ package cover GDPR compliance?</p>
+            <em>Response: We provide full gap analysis, documentation support, and ongoing guidance — all included ✅</em>
+        </div>
+
+        <div class="query-box">
+            <strong>Query #2 — 07 Sep 2026:</strong>
+            <p>Do you offer monthly monitoring after initial work?</p>
+            <em>Response: Yes — continuous security monitoring plans available separately 🛡️</em>
+        </div>
+    </div>
+
+    <!-- Step 3: Show ONLY if email does NOT match -->
+    <div id="noAccess" class="hidden unauthorised">
+        <p>⚠️ This email does not match our records. Please check your email or contact us if you need help.</p>
+    </div>
+</div><br><br>
+
+<div class="table-container">
+
+    <table>
+        <thead>
+        <h2>Submitted Query Details</h2>
+        <tr>
+            <th>User No</th>
+            <th>Name</th>
+<!--            <th>E-Mail ID</th>
+            <th>Phone No</th>-->
+            <th>Query Type</th>
+            <th>Priority</th>
+            <th>Title/Budget</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="query : ${queryDetailsList}">
+            <td th:text="${query.id}"></td>
+            <td th:text="${query.name}"></td>
+            <!--<td th:text="${query.email}"></td>
+            <td th:text="${query.phone}"></td>-->
+            <td th:text="${query.querytype}"></td>
+            <td th:text="${query.priority}"></td>
+            <td th:text="${query.title}"></td>
+            <td><span class="status open">Open</span></td>
+            <td><a href="/view"  ><button class="btn">View</button></a></td>
+        </tr>
+
+        <!--<tr>
+            <td>Q102</td>
+            <td>Alice Smith</td>
+            <td>AI Research</td>
+            <td>Medium</td>
+            <td>Autoencoder Model Issue</td>
+            <td><span class="status pending">Pending</span></td>
+            <td><button class="btn">View</button></td>
+        </tr>
+
+        <tr>
+            <td>Q103</td>
+            <td>Michael Lee</td>
+            <td>Technical Issue</td>
+            <td>Low</td>
+            <td>Login Page Error</td>
+            <td><span class="status closed">Closed</span></td>
+            <td><button class="btn">View</button></td>
+        </tr>
+-->
+        </tbody>
+    </table>
+
+</div>
+<!--<&#45;&#45;second &ndash;&gt;-->
+
+
+<script>
+    // Your registered user emails & their data
+    // Add more users like: 'email2@domain.com', 'email3@domain.com'
+    const allowedEmails = [
+        'parminderbaath1992@gmail.com',
+        'info@singhcyberhygiene.co.uk'
+    ];
+
+    function checkEmail() {
+        // Get what user typed
+        let enteredEmail = document.getElementById('userEmailInput').value.trim().toLowerCase();
+
+        // IF/ELSE logic here ✨
+        if (allowedEmails.includes(enteredEmail)) {
+            // Email matches → show their content
+            document.getElementById('userQueries').classList.remove('hidden');
+            document.getElementById('displayEmail').textContent = enteredEmail;
+            document.getElementById('noAccess').classList.add('hidden');
+            document.getElementById('emailCheckSection').classList.add('hidden');
+        }
+        else {
+            // Email does NOT match → show error
+            document.getElementById('noAccess').classList.remove('hidden');
+            document.getElementById('userQueries').classList.add('hidden');
+        }
+    }
+</script>
+
+
+
+</body>
+<footer>
+    <div class="">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- mini logo in footer -->
+                    <div style="background: #f4c542; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color:#0b2a2e;">🛡️</div>
+                    <span style="font-weight: 700; color:white;">Singh Cyber Hygiene</span>
+                </div>
+                <p>Private IT security company, dedicated to digital resilience and cyber hygiene excellence across the United Kingdom.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Risk & Compliance</a>
+                <a href="#">Managed Detection</a>
+                <a href="#">Incident Response</a>
+                <a href="#">Cyber Training</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/about">About us</a>
+                <a href="#">Careers</a>
+                <a href="#">UK framework</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="/privacy_policy">Privacy notice</a>
+                <a href="/privacy_policy">GDPR statement</a>
+                <a href="#">Modern slavery</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Singh Cyber Hygiene Ltd. Registered in England & Wales. All rights reserved. Protecting British enterprise with proactive cyber hygiene.
+        </div>
+    </div>
+</footer>
+
+</html>

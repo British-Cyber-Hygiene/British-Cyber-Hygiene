@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JVS Window Frames | OLDBURY & Birmingham</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+        :root{
+            --primary:#2563A8;
+            --gold:#E8AA22;
+            --light:#F5F5F5;
+            --dark:#1F2937;
+            --white:#FFFFFF;
+        }
+        body{color:var(--dark);line-height:1.6;}
+        nav{background:var(--white);box-shadow:0 2px 6px rgba(0,0,0,0.08);position:sticky;top:0;z-index:99;}
+        .nav-container{max-width:1200px;margin:0 auto;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+        .logo{font-size:1.6rem;font-weight:800;color:var(--primary);text-decoration:none;}
+        .logo span{color:var(--gold);}
+        .nav-links{display:flex;gap:2rem;list-style:none;}
+        .nav-links a{text-decoration:none;color:var(--dark);font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover{color:var(--primary);}
+        .nav-cta{background:var(--primary);color:var(--white);padding:0.6rem 1.2rem;border-radius:6px;}
+        .nav-cta:hover{background:#1f5490;color:var(--white);}
+        .menu-toggle{display:none;font-size:1.8rem;cursor:pointer;}
+
+        /* Hero */
+        .hero{background:linear-gradient(rgba(37,99,168,0.85),rgba(37,99,168,0.75)),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80') center/cover no-repeat;min-height:88vh;display:flex;align-items:center;color:var(--white);}
+        .hero-container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+        .hero h1{font-size:3rem;line-height:1.2;margin-bottom:1.5rem;}
+        .hero h1 span{color:var(--gold);}
+        .hero p{font-size:1.25rem;margin-bottom:2rem;max-width:600px;}
+        .hero-buttons{display:flex;gap:1.2rem;flex-wrap:wrap;}
+        .btn-primary{background:var(--gold);color:var(--dark);padding:0.9rem 2rem;border-radius:6px;font-weight:700;text-decoration:none;transition:transform 0.2s;}
+        .btn-primary:hover{transform:translateY(-2px);}
+        .btn-secondary{background:transparent;color:var(--white);border:2px solid var(--white);padding:0.9rem 2rem;border-radius:6px;font-weight:600;text-decoration:none;}
+
+        /* Section shared */
+        section{padding:5rem 1.5rem;}
+        .section-container{max-width:1200px;margin:0 auto;}
+        .section-heading{text-align:center;font-size:2.2rem;color:var(--primary);margin-bottom:3.5rem;position:relative;}
+        .section-heading::after{content:'';width:70px;height:4px;background:var(--gold);position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border-radius:2px;}
+
+        /* Services */
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;}
+        .service-card{background:var(--light);padding:2rem;border-radius:10px;border-top:4px solid var(--primary);transition:transform 0.3s;}
+        .service-card:hover{transform:translateY(-6px);}
+        .service-card h3{color:var(--primary);font-size:1.3rem;margin-bottom:1rem;}
+        .service-icon{font-size:2rem;color:var(--gold);margin-bottom:1rem;}
+
+        /* Why Choose Us */
+        .why-section{background:var(--light);}
+        .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+        .why-item{text-align:center;}
+        .why-number{width:60px;height:60px;border-radius:50%;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;margin:0 auto 1rem;}
+        .why-item h3{color:var(--primary);margin-bottom:0.5rem;}
+
+        /* CTA */
+        .cta-section{background:var(--primary);color:var(--white);text-align:center;}
+        .cta-section h2{font-size:2rem;margin-bottom:1rem;}
+        .cta-section p{font-size:1.1rem;margin-bottom:2rem;max-width:700px;margin-left:auto;margin-right:auto;}
+
+        /* Footer */
+        footer{background:var(--dark);color:var(--white);padding:3rem 1.5rem 1.5rem;}
+        .footer-container{max-width:1200px;margin:0 auto;}
+        .footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-bottom:2rem;}
+        .footer-col h4{color:var(--gold);margin-bottom:1rem;}
+        .footer-col p,.footer-col a{color:#ddd;text-decoration:none;margin-bottom:0.5rem;display:block;}
+        .footer-bottom{border-top:1px solid #444;padding-top:1.5rem;text-align:center;font-size:0.9rem;color:#aaa;}
+
+        /* Mobile */
+        @media(max-width:768px){
+            .menu-toggle{display:block;}
+            .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;gap:1rem;padding:1rem 1.5rem;display:none;box-shadow:0 6px 10px rgba(0,0,0,0.1);}
+            .nav-links.active{display:flex;}
+            .hero h1{font-size:2rem;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <a href="#" class="logo">JVS <span>Window Frames</span></a>
+        <div class="menu-toggle" id="menuBtn">☰</div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="/freeQuote" class="nav-cta">Get Quote</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <h1>Quality Window Frames <br> <span>Built to Last</span> in Oldbury & Birmingham</h1>
+        <p>Expert supply, installation & repair of uPVC & aluminium frames. Precision fit. Fair prices. Trusted local service.</p>
+        <div class="hero-buttons">
+            <a href="/freeQuote" class="btn-primary">Get Free Quote</a>
+            <a href="#" class="btn-secondary">View Our Work</a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section>
+    <div class="section-container">
+        <h2 class="section-heading">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🪟</div>
+                <h3>uPVC Window Frames</h3>
+                <p>Durable, energy-efficient uPVC frames in all styles & colours. Made-to-measure for a perfect fit every time.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Aluminium Frames</h3>
+                <p>Sleek, strong, and low-maintenance. Ideal for modern homes & large openings — slim sightlines, maximum light.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚪</div>
+                <h3>Door & Conservatory Frames</h3>
+                <p>Front, back & patio door frames. Plus conservatory frames built to your exact specifications.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Repairs & Replacements</h3>
+                <p>Broken frames, hinges, locks or seals? Fast, affordable repairs. We can replace single frames too — no need for a full job.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Supply Only</h3>
+                <p>Trade & DIY welcome. Supply of frames only — made to your exact measurements. Collection or delivery across West Midlands.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>Commercial Projects</h3>
+                <p>Frames for shops, offices & commercial properties. Reliable, compliant, and built to meet business standards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="section-container">
+        <h2 class="section-heading">Why Choose JVS?</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="why-number">1</div>
+                <h3>Local & Trusted</h3>
+                <p>Proudly serving Oldbury & Birmingham — we're your neighbours.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">2</div>
+                <h3>Made-to-Measure</h3>
+                <p>Every frame built exactly to your size — no one-size-fits-all.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">3</div>
+                <h3>Quality Materials</h3>
+                <p>Only high-grade uPVC & aluminium — built for decades of use.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">4</div>
+                <h3>Fair, Transparent Pricing</h3>
+                <p>No hidden fees. Clear quotes. Great value every time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="section-container">
+        <h2>Need a Quote for Your Project?</h2>
+        <p>Get a free, no-obligation quote today. We measure, advise, and deliver — all with a personal touch.</p>
+        <a href="/freeQuote" class="btn-primary">Request Free Quote Now</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-col">
+                <h4>JVS Window Frames</h4>
+                <p>Quality frames. Precision fit. Built to last. Serving Oldbury, Birmingham & surrounding areas.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#">uPVC Frames</a>
+                <a href="#">Aluminium Frames</a>
+                <a href="#">Door Frames</a>
+                <a href="#">Repairs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="tel:07XXX XXXXXX">📞 07XXX XXXXXX</a>
+                <a href="mailto:info@jvsframes.co.uk">✉️ info@jvmframes.co.uk</a>
+                <p>📍 Oldbury, Birmingham</p>
+            </div>
+            <div class="footer-col">
+                <h4>Areas Covered</h4>
+                <p>Oldbury • West Bromwich • Harborne<br>Edgbaston • Handsworth • All West Midlands</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 JVS Window Frames. All rights reserved. Website by Singh Cyber Hygiene 🇬🇧</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>

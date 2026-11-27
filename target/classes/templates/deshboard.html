@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Singh Cyber Hygiene</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#eef7f7;
+            color:#123;
+        }
+
+        .container{
+            width:92%;
+            max-width:1400px;
+            margin:auto;
+        }
+
+        /* Navigation */
+
+        header{
+            margin-top:15px;
+            background:white;
+            border-radius:20px;
+            padding:18px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.05);
+            flex-wrap: wrap;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo-box{
+            width:45px;
+            height:45px;
+            background:#0f7776;
+            transform:rotate(45deg);
+            border-radius:4px;
+            position:relative;
+        }
+
+        .logo-box::after{
+            content:"";
+            position:absolute;
+            width:12px;
+            height:12px;
+            background:#f4c542;
+            border-radius:50%;
+            left:50%;
+            top:50%;
+            transform:translate(-50%,-50%);
+        }
+
+        .logo h2{
+            font-size:30px;
+            font-weight:700;
+            color:#0f6666;
+        }
+
+        .logo span{
+            display:block;
+            font-size:14px;
+            font-weight:500;
+        }
+
+        nav{
+            display:flex;
+            gap:35px;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:#345;
+            font-weight:500;
+        }
+
+        .btn{
+            background:#0f7776;
+            padding:14px 28px;
+            color:white;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        /* Hero */
+
+        .hero{
+
+            margin-top:20px;
+            background:white;
+            border-radius:25px;
+            padding:60px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.05);
+
+        }
+
+        .tag{
+            display:inline-block;
+            padding:10px 18px;
+            border:1px solid #7fc8c8;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:600;
+            color:#0f7776;
+            margin-bottom:25px;
+        }
+
+        .hero h1{
+            font-size:72px;
+            line-height:1.05;
+            color:#1d2e3d;
+        }
+
+        .hero h1 span{
+            color:#0f8880;
+        }
+
+        .hero p{
+            margin:25px 0;
+            font-size:19px;
+            color:#667;
+            line-height:1.8;
+        }
+
+        .buttons{
+            display:flex;
+            gap:20px;
+            margin-bottom:40px;
+        }
+
+        .primary{
+
+            background:#0f7776;
+            padding:15px 35px;
+            color:white;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+
+        }
+
+        .secondary{
+
+            border:2px solid #0f7776;
+            padding:15px 35px;
+            color:#0f7776;
+            text-decoration:none;
+            border-radius:10px;
+
+        }
+
+        .features{
+
+            display:flex;
+            gap:25px;
+            flex-wrap:wrap;
+
+        }
+
+        .feature{
+
+            display:flex;
+            align-items:center;
+            gap:12px;
+
+        }
+
+        .circle{
+
+            width:52px;
+            height:52px;
+            border-radius:50%;
+            background:#e8f6f6;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:22px;
+
+        }
+
+        .feature h4{
+            font-size:16px;
+            color:#0f6666;
+        }
+
+        .feature small{
+            display:block;
+            color:#777;
+        }
+
+        .illustration{
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+        }
+
+        .cyber{
+
+            width:420px;
+            height:500px;
+            border-radius:30px;
+            background:linear-gradient(135deg,#dff4f3,#ffffff);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+
+        }
+
+        .diamond{
+
+            width:220px;
+            height:220px;
+            background:#0f7776;
+            transform:rotate(45deg);
+            position:relative;
+
+        }
+
+        .diamond::before{
+
+            content:"";
+            position:absolute;
+            width:55px;
+            height:55px;
+            background:#f4c542;
+            border-radius:50%;
+            left:50%;
+            top:50%;
+            transform:translate(-50%,-50%) rotate(-45deg);
+
+        }
+
+        .cyber-box{
+
+            position:absolute;
+            bottom:80px;
+            background:white;
+            padding:18px 40px;
+            border-radius:18px;
+            border:3px solid #0f6666;
+            font-size:34px;
+            font-weight:700;
+            color:#0f6666;
+
+        }
+
+        .cards{
+
+            margin-top:30px;
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+
+        }
+
+        .card{
+
+            background:white;
+            padding:30px;
+            border-radius:18px;
+            text-align:center;
+            box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+        }
+
+        .card h3{
+
+            color:#0f7776;
+            margin:20px 0 10px;
+
+        }
+
+        .card p{
+
+            font-size:14px;
+            color:#666;
+            line-height:1.7;
+
+        }
+
+        body { font-family: sans-serif; padding: 30px; background: #f5f7fa; }
+        .container { max-width: fit-content; margin: 1px; background:unset ; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .menu a { display: block; padding: 20px; background: #0f6b6b; color: white; text-align: center; text-decoration: none; border-radius: 8px; font-size: 18px; }
+        .menu a:hover { background: #2980b9; }
+        .logout { display: block; text-align: right; margin-top: 20px; color: #e74c3c; text-decoration: none; }
+
+        @media(max-width:1000px){
+
+            .hero{
+
+                grid-template-columns:1fr;
+
+            }
+
+            .cards{
+
+                grid-template-columns:repeat(2,1fr);
+
+            }
+
+        }
+        /* footer */
+        footer {
+            background: #0b2124;
+            color: #cbd5e1;
+            padding: 56px 0 32px 71px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #b9cfd4;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #2d5a5f;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media(max-width:700px){
+
+            nav{
+                display:none;
+            }
+
+            .hero h1{
+                font-size:48px;
+            }
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="">
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-box"></div>
+
+            <div>
+
+                <h2>SINGH</h2>
+                <span>CYBER HYGIENE</span>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/addQuery">Home</a>
+            <a href="/services">Services</a>
+            <a href="/awareness">Awareness</a>
+            <!--<a href="#">Resources</a>-->
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+
+        </nav>
+
+        <a href="/contact" class="btn">Get Started</a>
+
+    </header>
+
+    <section class="hero">
+
+        <div>
+
+            <div class="tag">
+                SECURE TODAY, SAFER TOMORROW
+            </div>
+            <br>
+            <br>
+
+            <!--<h1>
+
+                Strong Habits.<br>
+
+                <span>Stronger Future.</span>
+
+            </h1>
+            <h1>Welcome, <span th:text="${userName}"></span>! 👋</h1>
+
+            <p>
+
+                Cyber hygiene is the foundation of a secure digital life.
+                Simple steps today can prevent big problems tomorrow.
+
+            </p>-->
+            <div class="container">
+                <h4>Welcome, <span th:text="${name}"></span> ! 👋</h4>
+                <p style="text-align:center; color:#666; font-size:18px;">What would you like to do today?</p>
+
+                <div class="menu">
+                    <a href="/webSiteDevelopment" class="primary"> 📝 WebSite Development </a>
+                    <a href="/services" class="secondary"> 📋 Our Services</a>
+
+                    <a href="/queryDetail">📝 Submit New Query</a>
+                    <a href="/showQueryDetails">📋 View My Queries</a>
+
+                </div>
+                <a href="/addQuery" class="logout">🚪 Logout</a>
+            </div>
+            <br>
+            <br>
+            <div class="buttons">
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="circle">🛡️</div>
+
+                    <div>
+
+                        <h4>Be Proactive</h4>
+
+                        <small>Stay one step ahead</small>
+
+                    </div>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="circle">🔒</div>
+
+                    <div>
+
+                        <h4>Be Protected</h4>
+
+                        <small>Secure what matters</small>
+
+                    </div>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="circle">👤</div>
+
+                    <div>
+
+                        <h4>Be Future Ready</h4>
+
+                        <small>Build a safer tomorrow</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="illustration">
+
+            <div class="cyber">
+
+                <div class="diamond"></div>
+
+                <div class="cyber-box">
+                    🔐 CYBER
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>AWARE</h3>
+            <p>Stay informed. Stay alert.</p>
+        </div>
+
+        <div class="card">
+            <h3>SECURE</h3>
+            <p>Protect your data and yourself.</p>
+        </div>
+
+        <div class="card">
+            <h3>UPDATE</h3>
+            <p>Keep systems and apps updated.</p>
+        </div>
+
+        <div class="card">
+            <h3>RESPONSIBLE</h3>
+            <p>Your actions make a difference.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+<footer>
+    <div class="">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- mini logo in footer -->
+                    <div style="background: #f4c542; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color:#0b2a2e;">🛡️</div>
+                    <span style="font-weight: 700; color:white;">Singh Cyber Hygiene</span>
+                </div>
+                <p>Private IT security company, dedicated to digital resilience and cyber hygiene excellence across the United Kingdom.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Risk & Compliance</a>
+                <a href="#">Managed Detection</a>
+                <a href="#">Incident Response</a>
+                <a href="#">Cyber Training</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/about">About us</a>
+                <a href="/career">Careers</a>
+                <a href="#">UK framework</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="/privacy_policy">Privacy notice</a>
+                <a href="/privacy_policy">GDPR statement</a>
+                <a href="#">Modern slavery</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Singh Cyber Hygiene Ltd. Registered in England & Wales. All rights reserved. Protecting British enterprise with proactive cyber hygiene.
+        </div>
+    </div>
+</footer>
+<script>
+    window.onload = function () {
+        const name = prompt("What is your name or email");
+        var lengthOfName = name.length
+        document.getElementById('${name}').innerHTML = name;
+        }
+</script>
+</html>

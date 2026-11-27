@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Free Quote | JVS Window Frames</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0f4c8c;
+            --accent-gold: #f2b705;
+            --dark: #222;
+            --light: #f8f9fa;
+            --border-radius: 1px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef2f5 0%, #d9e2ec 100%);
+            min-height: 100vh;
+        }
+
+        .nav-bar {
+            background: #fff;
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .quote-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 30px rgba(15, 76, 140, 0.12);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full {
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e0e5eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .service-option {
+            border: 2px solid #e0e5eb;
+            border-radius: 8px;
+            padding: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .service-option:hover, .service-option.selected {
+            border-color: var(--accent-gold);
+            background: #fff9e6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--accent-gold), #e0a800);
+            color: #000;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(242, 183, 5, 0.35);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .trust-item {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            display: none;
+            background: #e6f9e6;
+            border: 2px solid #28a745;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 1.8rem; }
+            .quote-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+    <div class="logo">JVS Window Frames</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="quote.html" class="active">Get Free Quote</a>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="page-container">
+    <div class="page-header">
+        <h1>Get Your Free Quote Today</h1>
+        <p>✅ No obligation • Fast response • Fair, transparent pricing</p>
+    </div>
+
+    <div class="quote-card" id="quoteFormCard">
+        <form id="quoteForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Your mobile or landline">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="Your email">
+                </div>
+                <div class="form-group">
+                    <label for="postcode">Postcode *</label>
+                    <input type="text" id="postcode" name="postcode" required placeholder="e.g. B69 4HJ">
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label>What service do you need? *</label>
+                <div class="service-options">
+                    <label class="service-option">
+                        <input type="checkbox" name="service" value="supply"> Supply Only
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" name="service" value="install"> Installation
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" name="service" value="repair"> Repair
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" name="service" value="replacement"> Replacement
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="frameType">Frame Type</label>
+                    <select id="frameType" name="frameType">
+                        <option value="">Select type...</option>
+                        <option value="upvc">uPVC</option>
+                        <option value="aluminium">Aluminium</option>
+                        <option value="timber">Timber / Wood</option>
+                        <option value="notsure">Not sure yet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="urgency">When do you need it?</label>
+                    <select id="urgency" name="urgency">
+                        <option value="asap">As soon as possible</option>
+                        <option value="thismonth">Within this month</option>
+                        <option value="nextmonth">Next month</option>
+                        <option value="planning">Just planning ahead</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label for="details">Project Details</label>
+                <textarea id="details" name="details" placeholder="Tell us about your project — how many windows, any special requirements, measurements if you have them..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">✅ Get My Free Quote</button>
+        </form>
+
+        <div class="success-message" id="successMsg">
+            <h3>✅ Thank You!</h3>
+            <p>Your quote request has been sent successfully.<br>We will contact you within <strong>24 hours</strong> with your free, no-obligation quote.</p>
+        </div>
+    </div>
+
+    <div class="trust-badges">
+        <div class="trust-item">🔧 Local Oldbury & Birmingham Service</div>
+        <div class="trust-item">💰 No Hidden Fees</div>
+        <div class="trust-item">⭐ 5-Star Customer Service</div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    // Highlight selected service options
+    document.querySelectorAll('.service-option').forEach(option => {
+        option.addEventListener('click', () => {
+            option.classList.toggle('selected');
+        });
+    });
+
+    // Form submission
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Show success message
+        document.getElementById('quoteForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+
+        // In production: send data to your backend/email service here
+        alert('Quote request submitted! ✅');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Singh Cyber Hygiene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        :root {
+            --navy: #0F17;
+            --gold: #0f6b6b;
+            --teal: #0D9488;
+            --light: #f4c542;
+            --card: #d9e9ed;
+            --text: #1a1f2e
+            /*--navy: #0F172A;
+            --gold: #0f6b6b;
+            --teal: #0D9488;
+            --light: #F8FAFC;
+            --card: #1E293B;
+            --text: #0f6b;
+            */
+        }
+
+        body {
+            background: #fefefe;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header — reuse same as your other pages */
+        header{
+            margin:11px;
+            background:white;
+            border-radius:20px;
+            padding:18px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.05);
+            flex-wrap: wrap;
+
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo-box{
+            width:45px;
+            height:45px;
+            background:#0f7776;
+            transform:rotate(45deg);
+            border-radius:4px;
+            position:relative;
+        }
+
+        .logo-box::after{
+            content:"";
+            position:absolute;
+            width:12px;
+            height:12px;
+            background:#f4c542;
+            border-radius:50%;
+            left:50%;
+            top:50%;
+            transform:translate(-50%,-50%);
+        }
+
+        .logo h2{
+            font-size:30px;
+            font-weight:700;
+            color:#0f6666;
+        }
+
+        /*
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        */
+
+        nav a {
+            color: var(--text);
+            margin-left: 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .services-hero {
+            padding: 1.6% 3rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .services-hero h1 {
+            font-size: 2.8rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .services-hero h1 span {
+            color: #0f6b6b;
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            color: #0f6b6b;
+            line-height: 1.8;
+        }
+
+        /* Services Grid */
+        .services-section {
+            padding: 3rem 5% 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 2.2rem;
+            border-left: 4px solid var(--teal);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(13, 148, 136, 0.15);
+            border-left-color: var(--gold);
+        }
+
+        .service-card h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .service-card p {
+            color: #0f3b3f;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .service-card ul li::before {
+            content: "✓";
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.3rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--teal), #0F99);
+            padding: 4rem 5%;
+            text-align: center;
+            border-radius: 16px;
+            max-width: 900px;
+            margin: 0 auto 6rem;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: #F0FDFA;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0f6b6b;
+            color: whitesmoke;
+            padding: 0.9rem 2.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #f4c542;
+            transform: scale(1.05);
+        }
+
+        /* Footer — reuse same as your other pages */
+        footer {
+            background: #0b2124;
+            color: #cbd5e1;
+            padding: 56px 32px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #b9cfd4;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #2d5a5f;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .nav-inner {
+                flex-direction: column;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .cta-section {
+                padding: 40px 24px;
+            }
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+        /*footer {
+            background: #0A0F1F;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid #1E293B;
+            color: #94A3B8;
+        }
+
+        @media(max-width: 768px) {
+            .services-hero h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            nav a { margin-left: 1rem; }
+        }*/
+    </style>
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <div class="logo-box"></div>
+
+        <div>
+
+            <h2>SINGH</h2>
+            <span>CYBER HYGIENE</span>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/addQuery">Home</a>
+        <a href="/services">Services</a>
+        <a href="/awareness">Awareness</a>
+      <!--<a href="#">Resources</a>-->
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+    </nav>
+
+    <a href="/contact" class="btn">Get Started</a>
+
+</header>
+<!-- Header -->
+
+<!--
+<header>
+    <a href="index.html" class="logo">Singh Cyber Hygiene</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+-->
+
+<!-- Hero -->
+<section class="services-hero">
+    <h1>Our <span>Professional Services</span></h1>
+    <p>Secure, scalable, and compliant digital solutions — combining software development expertise with cybersecurity best practices to protect and grow your business.</p>
+</section>
+
+<!-- Services Grid -->
+<section class="services-section">
+    <div class="services-grid">
+
+        <!-- Service 1: Web & Software Development -->
+        <div class="service-card">
+            <h3>💻 Custom Software & Web Development</h3>
+            <p>Build reliable, high-performance web applications and digital platforms tailored to your business needs — designed with security built in from day one.</p>
+            <ul>
+                <li>Full-stack web application development</li>
+                <li>Responsive website design & development</li>
+                <li>Custom portals, dashboards & business systems</li>
+                <li>Database design, integration & optimisation</li>
+                <li>API development & third-party integrations</li>
+            </ul>
+            <div style="margin-top: 1rem;">
+                <span class="tech-tag">Java / Spring Boot</span>
+                <span class="tech-tag">HTML / CSS / JS</span>
+                <span class="tech-tag">SQL / JPA</span>
+                <span class="tech-tag">Responsive Design</span>
+            </div>
+            <a href="/webSiteDevelopment" class="btn"> Full details</a>
+        </div>
+
+        <!-- Service 2: Cybersecurity & GDPR Compliance -->
+        <div class="service-card">
+            <h3>🛡️ Cybersecurity & Data Protection</h3>
+            <p>Protect your business, your customers, and your reputation — implement industry-standard security and full regulatory compliance.</p>
+            <ul>
+                <li>GDPR compliance implementation & documentation</li>
+                <li>Privacy policies, consent flows & data protocols</li>
+                <li>Basic security audits & vulnerability checks</li>
+                <li>Data encryption & secure handling practices</li>
+                <li>Reproducible data protocols & documentation</li>
+            </ul>
+            <div style="margin-top: 1rem;">
+                <span class="tech-tag">GDPR Compliance</span>
+                <span class="tech-tag">Data Security</span>
+                <span class="tech-tag">Risk Assessment</span>
+                <span class="tech-tag">Documentation</span>
+            </div><br>
+            <a href="/service" class="btn"> Full details</a>
+        </div>
+
+        <!-- Service 3: End-to-End Digital Solutions -->
+        <div class="service-card">
+            <h3>🔗 Integrated Digital Solutions</h3>
+            <p>Everything your business needs in one place — websites that are functional, beautiful, AND secure — no gaps, no compromises.</p>
+            <ul>
+                <li>Secure website design, build & launch</li>
+                <li>User authentication & access control systems</li>
+                <li>Contact forms, data collection & consent management</li>
+                <li>Maintenance, updates & ongoing support</li>
+                <li>Professional branding & technical guidance</li>
+            </ul>
+            <div style="margin-top: 1rem;">
+                <span class="tech-tag">Secure by Design</span>
+                <span class="tech-tag">User-Friendly</span>
+                <span class="tech-tag">Maintainable</span>
+                <span class="tech-tag">Support Included</span>
+            </div>
+            <a href="/ComboServicies" class="btn"> Full details</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2>Ready to Secure & Grow Your Business?</h2>
+    <p>Let’s discuss your project, your goals, and how we can build something strong, safe, and successful together.</p>
+    <a href="/contact" class="btn">Start Your Project →</a>
+</section>
+
+<!-- Footer -->
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- mini logo in footer -->
+                    <div style="background: #f4c542; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color:#0b2a2e;">🛡️</div>
+                    <span style="font-weight: 700; color:white;">Singh Cyber Hygiene</span>
+                </div>
+                <p>Private IT security company, dedicated to digital resilience and cyber hygiene excellence across the United Kingdom.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Risk & Compliance</a>
+                <a href="#">Managed Detection</a>
+                <a href="#">Incident Response</a>
+                <a href="#">Cyber Training</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/about">About us</a>
+                <a href="/career">Careers</a>
+                <a href="#">UK framework</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="/privacy_policy">Privacy notice</a>
+                <a href="#">GDPR statement</a>
+                <a href="#">Modern slavery</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Singh Cyber Hygiene Ltd. Registered in England & Wales. All rights reserved. Protecting British enterprise with proactive cyber hygiene.
+        </div>
+    </div>
+</footer>
+<!--<footer>
+    <p>&copy; 2026 Singh Cyber Hygiene. All rights reserved.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Securing digital spaces, building trusted solutions.</p>
+</footer>-->
+
+</body>
+</html>
+
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<header>
+
+    <div class="logo">
+
+        <div class="logo-box"></div>
+
+        <div>
+
+            <h2>SINGH</h2>
+            <span>CYBER HYGIENE</span>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/addQuery">Home</a>
+        <a href="/services">Services</a>
+        <a href="#">Awareness</a>
+        <a href="#">Resources</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+    </nav>
+
+    <a href="#" class="btn">Get Started</a>
+
+</header>
+<body>
+<section class="services" id="services">
+    <div class="container">
+        <h2>What I Offer</h2>
+        <p class="subheading">Custom websites built with security & compliance at their core</p>
+
+        <div class="services-grid">
+
+            &lt;!&ndash; 🟢 SERVICE 1 — Web Development &ndash;&gt;
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Professional, responsive websites designed for your business — fast, mobile-friendly, and built to convert visitors into customers.</p>
+                <ul class="service-features">
+                    <li>✅ Custom design — no templates</li>
+                    <li>✅ Fully responsive (phone, tablet, desktop)</li>
+                    <li>✅ Fast loading & SEO ready</li>
+                    <li>✅ Contact forms & user dashboards</li>
+                </ul>
+            </div>
+
+            &lt;!&ndash; 🔒 SERVICE 2 — Cyber Security & GDPR &ndash;&gt;
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Cyber Hygiene & Security</h3>
+                <p>Protecting your business with GDPR compliance, secure coding practices, and data protection built in from day one.</p>
+                <ul class="service-features">
+                    <li>✅ GDPR compliance & privacy policies</li>
+                    <li>✅ Secure code & data encryption</li>
+                    <li>✅ User authentication & access control</li>
+                    <li>✅ Data protection best practices</li>
+                </ul>
+            </div>
+
+        </div>
+
+        &lt;!&ndash; 🤝 THE CONNECTION — Your Unique Strength &ndash;&gt;
+        <div class="service-connection">
+            <h3>Why Two Together?</h3>
+            <p><strong>Most people build websites first and try to add security later — that's risky and expensive.</strong> I build them together. Every website I create follows cyber hygiene standards from the start — so your site looks great AND stays safe.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>-->

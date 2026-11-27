@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Accessory Hub | Product Gallery</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,sans-serif;}
+        body{background:#f7f9fa;color:#2d3436;line-height:1.7;}
+        header{background:#2d3436;color:#fff;padding:1.5rem 1rem;text-align:center;}
+        header p{color:#00b894;letter-spacing:0.5px;}
+        nav{background:#353b48;padding:1rem;text-align:center;}
+        nav a{color:#fff;margin:0 0.8rem;text-decoration:none;font-weight:500;transition:color 0.3s;}
+        nav a:hover{color:#00d1a7;}
+        .page-intro{max-width:900px;margin:2.5rem auto;padding:0 1.2rem;text-align:center;}
+        .filters{max-width:900px;margin:2rem auto;padding:0 1.2rem;text-align:center;}
+        .filter-btn{background:#e4e7ec;border:none;padding:0.6rem 1rem;margin:0.3rem;border-radius:24px;cursor:pointer;transition:all 0.3s;}
+        .filter-btn.active{background:#00b894;color:#fff;}
+        .gallery-container{max-width:1140px;margin:3rem auto;padding:0 1.2rem;}
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;}
+        .product-card{background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.08);overflow:hidden;transition:transform 0.3s;}
+        .product-card:hover{transform:translateY(-6px);}
+        .card-image{background:#dee2e6;height:160px;display:flex;align-items:center;justify-content:center;color:#636e72;font-weight:500;}
+        .card-text{padding:1.2rem;}
+        .card-text h4{margin-bottom:0.5rem;color:#2d3436;}
+        .card-text p{font-size:0.92rem;color:#636e72;}
+        footer{background:#2d3436;color:#fff;text-align:center;padding:1.8rem 1rem;margin-top:5rem;}
+        @media(max-width:480px){
+            nav a{display:inline-block;margin:0.4rem 0.5rem;}
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Mobile Accessory Hub</h1>
+    <p>Browse Our Full Product Gallery</p>
+</header>
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Gallery</a>
+    <a href="#">About Us</a>
+    <a href="#">Shipping</a>
+    <a href="#">Contact</a>
+</nav>
+
+<section class="page-intro">
+    <h2>Accessories By Device & Type</h2>
+    <p>Cases, protectors, charging gear and more – compatible with iPhone, Samsung, Google Pixel and other Android models.</p>
+</section>
+
+<section class="filters">
+    <button class="filter-btn active">All Items</button>
+    <button class="filter-btn">Phone Cases</button>
+    <button class="filter-btn">Screen Protectors</button>
+    <button class="filter-btn">Charging Gear</button>
+    <button class="filter-btn">Power Banks</button>
+    <button class="filter-btn">Audio & Extras</button>
+</section>
+
+<section class="gallery-container">
+    <div class="gallery-grid">
+        <!-- iPhone Cases -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Matte Silicone Case – iPhone 15 Pro</h4>
+                <p>Shock‑resistant, soft‑touch finish</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Clear Hard Case – iPhone 14</h4>
+                <p>Scratch‑proof transparent back</p>
+            </div>
+        </div>
+        <!-- Samsung Cases -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Rugged Case – Samsung S24 Ultra</h4>
+                <p>Reinforced corners, heavy‑duty</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Slim Leather‑Style – Samsung A54</h4>
+                <p>Classic finish, lightweight</p>
+            </div>
+        </div>
+        <!-- Pixel & Android -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Flex TPU Case – Google Pixel 8</h4>
+                <p>Anti‑slip, flexible protection</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Pattern Case – OnePlus 12</h4>
+                <p>Decorative durable shell</p>
+            </div>
+        </div>
+        <!-- Screen Protectors -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Tempered Glass – iPhone 15 Series</h4>
+                <p>9H hardness, bubble‑free</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Screen Guard – Samsung S23</h4>
+                <p>Oleophobic fingerprint‑resistant</p>
+            </div>
+        </div>
+        <!-- Cables & Chargers -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>USB‑C Fast Charge Cable 2m</h4>
+                <p>Braided high‑strength wire</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>20 W Wall Charger</h4>
+                <p>UK plug, quick‑charge compatible</p>
+            </div>
+        </div>
+        <!-- Power Banks -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>10 000 mAh Power Bank</h4>
+                <p>Dual port, safety certified</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>20 000 mAh Power Bank</h4>
+                <p>High‑capacity travel model</p>
+            </div>
+        </div>
+        <!-- Audio & Extras -->
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Wireless Earbuds Basic</h4>
+                <p>Compact with charging case</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Car Vent Phone Mount</h4>
+                <p>Adjustable secure grip</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-image">Image placeholder</div>
+            <div class="card-text">
+                <h4>Phone Ring Holder</h4>
+                <p>Multi‑purpose grip & stand</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Mobile Accessory Hub — Worldwide Shipping</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Singh Cyber Hygiene</title>
+    <style>
+        :root {
+            --base: #0fb6b6;
+            --base-dark: #0da3a3;
+            --base-darker: #0c8f8f;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --bg-light: #f0fcfc;
+            --white: #ffffff;
+            --shadow: rgba(15, 182, 182, 0.15);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--base) 0%, var(--base-dark) 100%);
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        .quote {
+            font-style: italic;
+            font-weight: 500;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        section {
+            padding: 60px 20px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            color: var(--base-darker);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--base);
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 14px var(--shadow);
+            border-left: 6px solid var(--base);
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--base-darker);
+            margin-bottom: 12px;
+        }
+        .price-tag {
+            display: inline-block;
+            background: var(--base);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 12px 0;
+        }
+        ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+        ul li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        ul li::before {
+            content: "✅ ";
+            color: var(--base);
+            font-weight: bold;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 40px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px var(--shadow);
+        }
+        th {
+            background: var(--base);
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: var(--bg-light);
+        }
+        .process-box {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 4px 14px var(--shadow);
+            text-align: center;
+        }
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        .step {
+            flex: 1;
+            min-width: 140px;
+            padding: 20px 15px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border-top: 4px solid var(--base);
+        }
+        .step strong {
+            display: block;
+            color: var(--base-darker);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, var(--base) 0%, var(--base-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 14px;
+            margin-top: 40px;
+        }
+        .cta-section h2 {
+            color: white;
+        }
+        .cta-section h2::after {
+            background: white;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--base-darker);
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            background: #0b2124;
+            color: #cbd5e1;
+            padding: 56px 32px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #b9cfd4;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #2d5a5f;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .nav-inner {
+                flex-direction: column;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .cta-section {
+                padding: 40px 24px;
+            }
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>🛡️ Our Services</h1>
+        <p>Expert Cybersecurity & Digital Protection for UK Businesses</p>
+        <p class="quote">"Strong cyber hygiene isn't optional — it's your business foundation."</p>
+        <p style="margin-top:10px; font-weight:500;">— Singh Cyber Hygiene</p>
+    </div>
+</header>
+
+<section>
+    <div class="container">
+
+        <h2>What We Offer</h2>
+
+        <!-- Service 1 -->
+        <div class="service-card">
+            <h3>🟢 1. Cyber Essentials — Compliance Made Simple</h3>
+            <p>UK Government-backed certification — the gold standard for basic protection</p>
+            <ul>
+                <li>Full gap analysis & readiness assessment</li>
+                <li>All 5 technical controls implemented</li>
+                <li>Complete policy documentation pack</li>
+                <li>Guidance through official certification process</li>
+                <li>Evidence folder ready for submission</li>
+            </ul>
+            <p><strong>Perfect for:</strong> Startups, trades, retail, any business handling customer data</p>
+            <p><strong>Timeline:</strong> 1–2 weeks</p>
+            <span class="price-tag">From £450</span>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+            <h3>🔍 2. Full Security Audit & Vulnerability Assessment</h3>
+            <p>Know your risks before the attackers do</p>
+            <ul>
+                <li>External vulnerability scan of your website & systems</li>
+                <li>Internal security review — policies, passwords, access controls</li>
+                <li>Staff phishing awareness check</li>
+                <li>Clear report — colour-coded risk: 🔴 High / 🟡 Medium / 🟢 Low</li>
+                <li>Action plan — exactly what to fix, in what order</li>
+                <li>1-hour walkthrough — plain English explanation</li>
+            </ul>
+            <p><strong>Perfect for:</strong> Any business with a website, customer data, or online tools</p>
+            <p><strong>Timeline:</strong> 1–2 weeks</p>
+            <span class="price-tag">From £850 — fixed price</span>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+            <h3>🌐 3. Website Security & Maintenance Package</h3>
+            <p>Your website — protected, updated, backed up, always</p>
+            <ul>
+                <li>Firewall & malware protection installation</li>
+                <li>Software/plugin updates & patching</li>
+                <li>Weekly full backups — off-site, tested restores</li>
+                <li>Uptime monitoring — 24/7 alert if site goes down</li>
+                <li>Monthly security report — what we did, what we found</li>
+                <li>Blacklist & reputation monitoring</li>
+            </ul>
+            <p><strong>Perfect for:</strong> Any business with a website — e-commerce, service, or brochure</p>
+            <p><strong>Ongoing — Monthly Care Plan</strong></p>
+            <span class="price-tag">£65 / month</span>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+            <h3>📋 4. GDPR & Data Protection Compliance</h3>
+            <p>Avoid fines up to £17.5M — be confident you're legal</p>
+            <ul>
+                <li>Data audit — what you hold, where it lives, legal basis</li>
+                <li>Privacy Policy & Cookie Policy — written for your business</li>
+                <li>Data Processing Records & consent forms</li>
+                <li>Breach response procedure — clear step-by-step plan</li>
+                <li>Staff data protection guidance</li>
+            </ul>
+            <p><strong>Perfect for:</strong> All UK businesses processing personal data — legally required</p>
+            <p><strong>Timeline:</strong> 2–3 weeks</p>
+            <span class="price-tag">From £750</span>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+            <h3>🎓 5. Staff Awareness Training — Phishing & Cyber Hygiene</h3>
+            <p>Your best defence — your team, trained and confident</p>
+            <ul>
+                <li>1-hour interactive workshop — in-person or remote</li>
+                <li>Phishing simulation — real-world test before & after training</li>
+                <li>Quick reference guide — one page, easy to remember</li>
+                <li>Password security, spotting scams, email safety, device protection</li>
+                <li>Annual refresh — recommended for long-term protection</li>
+            </ul>
+            <p><strong>Perfect for:</strong> Every business with 3+ employees — human error causes 85% of breaches</p>
+            <p><strong>1 session + follow-up assessment</strong></p>
+            <span class="price-tag">From £300 (up to 15 staff)</span>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+            <h3>🚀 6. Total Protection — All-Inclusive Monthly Care Plan</h3>
+            <p>Everything covered — one simple monthly fee</p>
+            <ul>
+                <li>Quarterly full security audit & vulnerability scan</li>
+                <li>Cyber Essentials maintenance & renewal</li>
+                <li>GDPR compliance review — annual refresh</li>
+                <li>Website security + backups + uptime monitoring</li>
+                <li>Monthly staff phishing simulation</li>
+                <li>Priority email support — 24-hour response</li>
+                <li>Quarterly business review — progress, changes, next steps</li>
+            </ul>
+            <p><strong>Perfect for:</strong> Growing businesses who want it all — done for you, no worry</p>
+            <p><strong>Ongoing — Your security, maintained</strong></p>
+            <span class="price-tag">From £180 / month</span>
+        </div>
+
+        <!-- Price Table -->
+        <h2>Quick Price Reference</h2>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Service</th>
+                    <th>One-Off Fee</th>
+                    <th>Monthly</th>
+                    <th>Timeline</th>
+                </tr>
+                <tr>
+                    <td>Cyber Essentials Readiness</td>
+                    <td>£450</td>
+                    <td>—</td>
+                    <td>1–2 weeks</td>
+                </tr>
+                <tr>
+                    <td>Full Security Audit</td>
+                    <td>£850</td>
+                    <td>—</td>
+                    <td>1–2 weeks</td>
+                </tr>
+                <tr>
+                    <td>Website Security & Maintenance</td>
+                    <td>—</td>
+                    <td>£65/mo</td>
+                    <td>Ongoing</td>
+                </tr>
+                <tr>
+                    <td>GDPR Compliance</td>
+                    <td>£750</td>
+                    <td>—</td>
+                    <td>2–3 weeks</td>
+                </tr>
+                <tr>
+                    <td>Staff Awareness Training</td>
+                    <td>£300</td>
+                    <td>—</td>
+                    <td>1 session</td>
+                </tr>
+                <tr>
+                    <td>Total Protection Care Plan</td>
+                    <td>—</td>
+                    <td>£180/mo</td>
+                    <td>Ongoing</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="text-align:center; padding:20px; background:var(--bg-light); border-radius:12px; margin:30px 0;">
+            <p style="font-size:1.1rem;"><strong>💡 Save 15%:</strong> Book Audit + GDPR together → <span style="color:var(--base-darker); font-weight:bold;">£1,350</span> (was £1,600)</p>
+        </div>
+
+        <!-- Process -->
+        <h2>How We Work</h2>
+        <div class="process-box">
+            <p style="font-size:1.1rem; color:var(--text-muted);">Simple, transparent, no surprises</p>
+            <div class="steps">
+                <div class="step">
+                    <strong>1️⃣</strong>
+                    Free 15-min Chat — understand your business
+                </div>
+                <div class="step">
+                    <strong>2️⃣</strong>
+                    Clear Proposal — fixed price, exactly what's included
+                </div>
+                <div class="step">
+                    <strong>3️⃣</strong>
+                    50% Deposit — book your slot
+                </div>
+                <div class="step">
+                    <strong>4️⃣</strong>
+                    The Work — assessment, report, fixes
+                </div>
+                <div class="step">
+                    <strong>5️⃣</strong>
+                    Final Report — plain English + action plan
+                </div>
+                <div class="step">
+                    <strong>6️⃣</strong>
+                    Balance Due — then we stay in touch
+                </div>
+            </div>
+            <p style="margin-top:25px; color:var(--text-muted);">✅ No hidden fees · No jargon · All files & reports are yours</p>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Get Started Today</h2>
+            <p style="font-size:1.1rem; max-width:600px; margin:0 auto;">Ready to protect your business? Let's talk.</p>
+            <br>
+            <p><strong>📧 Email:</strong> hello@singhcyberhygiene.co.uk</p>
+            <p><strong>📍 Location:</strong> Birmingham, UK — serving businesses nationwide</p>
+            <a href="mailto:hello@singhcyberhygiene.co.uk" class="btn">Contact Us →</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- mini logo in footer -->
+                    <div style="background: #f4c542; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color:#0b2a2e;">🛡️</div>
+                    <span style="font-weight: 700; color:white;">Singh Cyber Hygiene</span>
+                </div>
+                <p>Private IT security company, dedicated to digital resilience and cyber hygiene excellence across the United Kingdom.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Risk & Compliance</a>
+                <a href="#">Managed Detection</a>
+                <a href="#">Incident Response</a>
+                <a href="#">Cyber Training</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/about">About us</a>
+                <a href="#">Careers</a>
+                <a href="#">UK framework</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="/privacy_policy">Privacy notice</a>
+                <a href="/privacy_policy">GDPR statement</a>
+                <a href="#">Modern slavery</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Singh Cyber Hygiene Ltd. Registered in England & Wales. All rights reserved. Protecting British enterprise with proactive cyber hygiene.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

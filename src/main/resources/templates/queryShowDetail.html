@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Query | Singh Cyber Hygiene</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Poppins,sans-serif;
+        }
+
+        body{
+
+            background:#edf8f7;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:40px;
+
+        }
+
+        .container{
+
+            width:100%;
+            max-width:1200px;
+            display:grid;
+            grid-template-columns:1.1fr .9fr;
+            background:white;
+            border-radius:30px;
+            overflow:hidden;
+            box-shadow:0 20px 60px rgba(0,0,0,.08);
+
+        }
+
+        .left{
+
+            background:linear-gradient(140deg,#ffffff,#eef9f8);
+            padding:60px;
+
+        }
+
+        .tag{
+
+            display:inline-block;
+            padding:10px 20px;
+            border-radius:30px;
+            border:1px solid #9ad7d3;
+            color:#14726f;
+            font-size:13px;
+            font-weight:600;
+            margin-bottom:30px;
+
+        }
+
+        h1{
+
+            font-size:58px;
+            line-height:1.1;
+            color:#233342;
+
+        }
+
+        h1 span{
+
+            color:#13817b;
+
+        }
+
+        p{
+
+            margin-top:25px;
+            font-size:18px;
+            line-height:1.8;
+            color:#666;
+
+        }
+
+        .points{
+
+            margin-top:50px;
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:25px;
+
+        }
+
+        .item{
+
+            display:flex;
+            align-items:center;
+            gap:15px;
+
+        }
+
+        .icon{
+
+            width:55px;
+            height:55px;
+            border-radius:50%;
+            background:#dff6f3;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#13817b;
+            font-size:22px;
+
+        }
+
+        .item h4{
+
+            font-size:17px;
+            color:#125e5b;
+
+        }
+
+        .item small{
+
+            color:#777;
+
+        }
+
+        .right{
+
+            padding:60px;
+            background:#fbfefe;
+
+        }
+
+        .form-title{
+
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:15px;
+
+        }
+
+        .form-title i{
+
+            width:50px;
+            height:50px;
+            background:#dff6f3;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#13817b;
+            font-size:22px;
+
+        }
+
+        .form-title h2{
+
+            color:#1b4140;
+
+        }
+
+        .desc{
+
+            color:#666;
+            margin-bottom:30px;
+
+        }
+
+        .grid{
+
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:18px;
+
+        }
+
+        .input-box{
+
+            position:relative;
+
+        }
+
+        .input-box i{
+
+            position:absolute;
+            left:18px;
+            top:18px;
+            color:#13817b;
+
+        }
+
+        input,
+        select,
+        textarea{
+
+            width:100%;
+            padding:16px 18px 16px 48px;
+            border:1px solid #d6ece9;
+            border-radius:12px;
+            background:white;
+            font-size:15px;
+            outline:none;
+            transition:.3s;
+
+        }
+
+        textarea{
+
+            padding-top:18px;
+            height:160px;
+            resize:none;
+
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus{
+
+            border-color:#14817d;
+            box-shadow:0 0 15px rgba(20,129,125,.15);
+
+        }
+
+        .full{
+
+            grid-column:1/-1;
+
+        }
+
+        button{
+
+            width:100%;
+            margin-top:25px;
+            padding:17px;
+            background:#147a75;
+            border:none;
+            border-radius:12px;
+            font-size:17px;
+            font-weight:600;
+            color:white;
+            cursor:pointer;
+            transition:.3s;
+
+        }
+
+        button:hover{
+
+            background:#0d6864;
+
+        }
+
+        .stats{
+
+            margin-top:40px;
+            display:flex;
+            justify-content:space-between;
+            text-align:center;
+
+        }
+
+        .stats h3{
+
+            font-size:30px;
+            color:#147a75;
+
+        }
+
+        .stats span{
+
+            display:block;
+            color:#777;
+            font-size:14px;
+
+        }
+
+        @media(max-width:950px){
+
+            .container{
+
+                grid-template-columns:1fr;
+
+            }
+
+            .left{
+
+                display:none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="tag">
+            SECURE TODAY • SAFER TOMORROW
+        </div>
+
+        <h1>
+
+            Strong Habits.<br>
+
+            <span>Stronger Future.</span>
+
+        </h1>
+
+        <p>
+
+            Cyber hygiene is the foundation of a secure digital life.
+            Simple steps today can prevent major cyber threats tomorrow.
+            Protect your identity, your data, and your future.
+
+        </p>
+
+        <div class="points">
+
+            <div class="item">
+
+                <div class="icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+
+                    <h4>Be Protected</h4>
+
+                    <small>Secure what matters</small>
+
+                </div>
+
+            </div>
+
+            <div class="item">
+
+                <div class="icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4>Be Aware</h4>
+
+                    <small>Stay alert online</small>
+
+                </div>
+
+            </div>
+
+            <div class="item">
+
+                <div class="icon">
+                    <i class="fa-solid fa-rotate"></i>
+                </div>
+
+                <div>
+
+                    <h4>Keep Updated</h4>
+
+                    <small>Install latest updates</small>
+
+                </div>
+
+            </div>
+
+            <div class="item">
+
+                <div class="icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div>
+
+                    <h4>Privacy First</h4>
+
+                    <small>Your data matters</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="form-title">
+
+            <i class="fa-regular fa-comments"></i>
+
+            <h2>User Query</h2>
+
+        </div>
+
+        <div class="desc">
+
+            Have a question or need cybersecurity assistance?
+            Fill out the form below and our team will contact you shortly.
+
+        </div>
+
+        <form>
+
+            <div class="grid">
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <input type="text" placeholder="Full Name">
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input type="email" placeholder="Email Address">
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input type="text" placeholder="Phone Number">
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    <select>
+
+                        <option>Select Subject</option>
+                        <option>Cyber Awareness</option>
+                        <option>Training</option>
+                        <option>Data Security</option>
+                        <option>General Query</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-box full">
+
+                    <i class="fa-regular fa-pen-to-square"></i>
+
+                    <textarea placeholder="Write your query here..."></textarea>
+
+                </div>
+
+            </div>
+
+            <button>
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Query
+
+            </button>
+
+        </form>
+
+        <div class="stats">
+
+            <div>
+
+                <h3>500+</h3>
+
+                <span>Organizations</span>
+
+            </div>
+
+            <div>
+
+                <h3>10K+</h3>
+
+                <span>Users Trained</span>
+
+            </div>
+
+            <div>
+
+                <h3>99%</h3>
+
+                <span>Threat Prevention</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- mini logo in footer -->
+                    <div style="background: #f4c542; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color:#0b2a2e;">🛡️</div>
+                    <span style="font-weight: 700; color:white;">Singh Cyber Hygiene</span>
+                </div>
+                <p>Private IT security company, dedicated to digital resilience and cyber hygiene excellence across the United Kingdom.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Risk & Compliance</a>
+                <a href="#">Managed Detection</a>
+                <a href="#">Incident Response</a>
+                <a href="#">Cyber Training</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+                <a href="#">UK framework</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Privacy notice</a>
+                <a href="#">GDPR statement</a>
+                <a href="#">Modern slavery</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Singh Cyber Hygiene Ltd. Registered in England & Wales. All rights reserved. Protecting British enterprise with proactive cyber hygiene.
+        </div>
+    </div>
+</footer>
+
+</html>

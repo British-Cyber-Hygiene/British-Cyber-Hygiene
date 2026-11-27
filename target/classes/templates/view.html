@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages & Services | Singh Cyber Hygiene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            --brand: #0F6B6B;
+            --brand-dark: #0A4A4A;
+            --brand-light: #149090;
+            --light: #F2F7F7;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --white: #FFFFFF;
+            --success: #10B981;
+            --pending: #F59E0B;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.7;
+            background-color: #FAFAFA;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: var(--white);
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .page-header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.9; max-width: 650px; margin: 0 auto; }
+
+        /* Section Base */
+        section { padding: 60px 0; }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--brand);
+            margin-bottom: 45px;
+        }
+        .section-title::after {
+            content: ''; width: 70px; height: 4px; background: var(--brand-light);
+            display: block; margin: 10px auto 0; border-radius: 2px;
+        }
+
+        /* ========== CLIENT ACTIVE PACKAGE SECTION ========== */
+        .client-dashboard {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 35px;
+            margin-bottom: 50px;
+            box-shadow: 0 6px 20px rgba(15, 107, 107, 0.12);
+            border-left: 5px solid var(--brand);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 { color: var(--brand); font-size: 1.5rem; }
+        .status-badge {
+            padding: 8px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem;
+        }
+        .status-active { background: #D1FAE5; color: #065F46; }
+        .status-pending { background: #FEF3C7; color: #92400E; }
+        .status-completed { background: #E0E7FF; color: #3730A3; }
+
+        .progress-bar {
+            height: 10px; background: #E5E7EB; border-radius: 5px; margin: 20px 0; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, var(--brand) 0%, var(--brand-light) 100%);
+            border-radius: 5px; transition: width 0.5s ease;
+        }
+
+        .package-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .service-block {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .service-block h4 {
+            color: var(--brand);
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .service-block ul { list-style: none; }
+        .service-block li { padding: 6px 0; border-bottom: 1px solid #D1DBDB; font-size: 0.95rem; }
+        .service-block li::before { content: '✓ '; color: var(--brand); font-weight: bold; }
+
+        .payment-summary {
+            margin-top: 25px;
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 10px;
+        }
+        .payment-summary h4 { margin-bottom: 12px; color: var(--dark); }
+        .payment-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E2E8F0; }
+        .payment-row.paid { color: var(--success); }
+        .payment-row.due { color: var(--pending); }
+        .payment-row.total { font-weight: bold; border-bottom: none; padding-top: 10px; font-size: 1.1rem; }
+
+        .no-package-box {
+            text-align: center;
+            padding: 40px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        /* ========== PUBLIC PACKAGES GRID ========== */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 35px 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .package-card:hover { transform: translateY(-5px); }
+        .package-card.featured {
+            border: 3px solid var(--brand);
+            transform: scale(1.03);
+        }
+        .popular-badge {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: var(--brand); color: white; padding: 6px 20px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: bold;
+        }
+
+        .package-card h3 { font-size: 1.35rem; color: var(--brand); text-align: center; margin-bottom: 8px; }
+        .package-price { text-align: center; font-size: 2.4rem; font-weight: bold; margin: 15px 0; }
+        .package-price span { font-size: 1rem; color: var(--gray); font-weight: normal; }
+
+        .package-features { margin: 25px 0; }
+        .package-features li {
+            padding: 10px 0; border-bottom: 1px solid #F0F0F0; list-style: none; font-size: 0.95rem;
+        }
+        .package-features li::before { content: '✓ '; color: var(--brand); font-weight: bold; }
+        .package-features li.na { color: #CBD5E1; }
+        .package-features li.na::before { content: '✗ '; color: #CBD5E1; }
+
+        .btn {
+            display: block; text-align: center; padding: 13px; border-radius: 8px;
+            text-decoration: none; font-weight: bold; font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+        .btn-primary { background: var(--brand); color: white; }
+        .btn-primary:hover { background: var(--brand-dark); }
+        .btn-secondary { background: var(--light); color: var(--brand); }
+        .btn-secondary:hover { background: #D1DBDB; }
+
+        /* CTA */
+        .cta-section {
+            background: var(--brand); color: white; text-align: center;
+            padding: 50px 24px; border-radius: 12px; margin-top: 40px;
+        }
+        .cta-btn {
+            display: inline-block; background: white; color: var(--brand);
+            padding: 14px 32px; border-radius: 8px; font-weight: bold;
+            text-decoration: none; margin-top: 15px;
+        }
+
+        footer {
+            text-align: center; padding: 30px; color: var(--gray); font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="page-header">
+    <div class="container">
+        <h1>Singh Cyber Hygiene</h1>
+        <p>Your Dashboard • Our Services • Your Protection</p>
+    </div>
+</header>
+
+<!-- ================================================== -->
+<!-- CLIENT SECTION — Shows ONLY when user is logged in -->
+<!-- ================================================== -->
+<section style="background: #EEF2F2;">
+    <div class="container">
+        <h2 class="section-title">Your Current Package</h2>
+
+        <!-- ===== WHEN USER HAS A PACKAGE — SHOW THIS ===== -->
+        <div class="client-dashboard" th:if="${userPackage != null}">
+            <div class="dashboard-header">
+                <div>
+                    <h2 th:text="${userPackageName}">Complete Cyber Protection</h2>
+                    <p style="color: var(--gray);">Since: <span th:text="${startDate}">12 September 2026</span></p>
+                </div>
+                <span class="status-badge status-active" th:classappend="${packageStatus == 'Completed'} ? 'status-completed' : ''">
+                        <span th:text="${packageStatus}">In Progress — Week 1 of 2</span>
+                    </span>
+            </div>
+
+            <p style="font-size: 1.1rem;"><strong>Total Value:</strong> £<span th:text="${packagePrice}">350</span></p>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 30%;" th:style="'width: '${progressPercent}'%;'"></div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray); text-align: right;">
+                <span th:text="${progressPercent}">30</span>% Complete
+            </p>
+
+            <!-- What's Included — Breakdown -->
+            <h3 style="margin-top: 30px; color: var(--brand);">What Your Package Includes</h3>
+            <div class="package-breakdown">
+
+                <div class="service-block">
+                    <h4>💻 Web & Software Development</h4>
+                    <ul>
+                        <li>Professional responsive website design</li>
+                        <li>Up to 6 core pages built & published</li>
+                        <li>Contact form & email integration</li>
+                        <li>Mobile, tablet & desktop optimisation</li>
+                        <li>Basic SEO — search-friendly structure</li>
+                        <li>Fast-loading, secure code</li>
+                    </ul>
+                </div>
+
+                <div class="service-block">
+                    <h4>🛡️ Cybersecurity & Threat Hunting</h4>
+                    <ul>
+                        <li>Comprehensive security audit</li>
+                        <li>Vulnerability assessment & report</li>
+                        <li>Network & infrastructure review</li>
+                        <li>Threat detection & monitoring setup</li>
+                        <li>Security best practices guidance</li>
+                        <li>Incident response protocol</li>
+                    </ul>
+                </div>
+
+                <div class="service-block">
+                    <h4>🔐 GDPR & Data Protection</h4>
+                    <ul>
+                        <li>Full GDPR compliance framework</li>
+                        <li>Privacy policy & legal documentation</li>
+                        <li>Client data protection protocols</li>
+                        <li>Data mapping & consent management</li>
+                        <li>Compliance gap analysis</li>
+                        <li>Staff guidance & recommendations</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Payment Schedule -->
+            <div class="payment-summary">
+                <h4>💳 Your Payment Schedule</h4>
+                <div class="payment-row paid">
+                    <span>Deposit — 30%</span>
+                    <span>£162.00 ✅ Paid</span>
+                </div>
+                <div class="payment-row due">
+                    <span>Mid-Project — 40% (Week 2)</span>
+                    <span>£216.00 ⏳ Due Soon</span>
+                </div>
+                <div class="payment-row">
+                    <span>Final — 30% (On Completion)</span>
+                    <span>£162.00 — Pending</span>
+                </div>
+                <div class="payment-row total">
+                    <span>Total</span>
+                    <span>£540.00</span>
+                </div>
+            </div>
+
+            <p style="margin-top: 20px; font-size: 0.95rem; color: var(--gray);">
+                <strong>Next Steps:</strong> We are currently in Phase 1 — building your website foundation and security audit.
+                You will receive a progress update before your next payment is due.
+            </p>
+        </div>
+
+        <!-- ===== WHEN NO PACKAGE SELECTED — SHOW THIS ===== -->
+        <div class="no-package-box" th:if="${userPackage == null}">
+            <h3>You haven't selected a package yet</h3>
+            <p style="margin: 10px 0 20px;">Choose one of our professional packages below to get started.</p>
+            <a href="#all-packages" class="btn btn-primary" style="max-width: 250px; margin: 0 auto;">View All Packages</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================== -->
+<!-- ALL PUBLIC PACKAGES — Everyone Sees This -->
+<!-- ================================================== -->
+<section id="all-packages">
+    <div class="container">
+        <h2 class="section-title">Our Service Packages</h2>
+        <p style="text-align: center; max-width: 650px; margin: -20px auto 40px; color: var(--gray);">
+            Choose the right level of protection and digital growth for your business.
+        </p>
+
+        <div class="packages-grid">
+
+            <!-- PACKAGE 1: Web Development Only -->
+            <div class="package-card">
+                <h3>💻 Web Development</h3>
+                <p style="text-align: center; color: var(--gray);">Professional online presence</p>
+                <div class="package-price">£540<span> one-off</span></div>
+
+                <ul class="package-features">
+                    <li>Responsive website — up to 4 pages</li>
+                    <li>Mobile & desktop optimisation</li>
+                    <li>Contact form integration</li>
+                    <li>Basic SEO setup</li>
+                    <li>1 round of revisions</li>
+                    <li>Launch assistance</li>
+                    <li class="na">Cybersecurity audit</li>
+                    <li class="na">GDPR compliance setup</li>
+                </ul>
+
+                <a href="mailto:singhcyberhygiene@gmail.com?subject=Web%20Development%20Enquiry" class="btn btn-secondary">Get Started</a>
+            </div>
+
+            <!-- PACKAGE 2: Complete — FEATURED -->
+            <div class="package-card featured">
+                <span class="popular-badge">MOST POPULAR</span>
+                <h3>🛡️ Complete Cyber Protection</h3>
+                <p style="text-align: center; color: var(--gray);">Everything — fully covered</p>
+                <div class="package-price">£850<span> one-off</span></div>
+
+                <ul class="package-features">
+                    <li>Full professional website (6+ pages)</li>
+                    <li>Cybersecurity audit & threat hunting</li>
+                    <li>Complete GDPR compliance setup</li>
+                    <li>Privacy policies & legal documents</li>
+                    <li>2-week delivery timeline</li>
+                    <li>Progress updates throughout</li>
+                    <li>Full handover & guidance</li>
+                    <li>Support window included</li>
+                </ul>
+
+                <p style="text-align: center; font-size: 0.9rem; margin: 10px 0; color: var(--gray);">
+                    30% Deposit • 40% Week 2 • 30% Completion
+                </p>
+
+                <a href="mailto:singhcyberhygiene@gmail.com?subject=Complete%20Cyber%20Protection%20Enquiry" class="btn btn-primary">Get Protected</a>
+            </div>
+
+            <!-- PACKAGE 3: Ongoing Monthly -->
+            <div class="package-card">
+                <h3>🔄 Continuous Protection</h3>
+                <p style="text-align: center; color: var(--gray);">Always-on security</p>
+                <div class="package-price">£85<span> / month</span></div>
+
+                <ul class="package-features">
+                    <li>Everything in Complete Package</li>
+                    <li>24/7 ongoing monitoring</li>
+                    <li>Monthly security reports</li>
+                    <li>Priority email support</li>
+                    <li>Software & security updates</li>
+                    <li>Compliance law changes applied</li>
+                    <li>Quarterly review calls</li>
+                    <li>Cancel anytime</li>
+                </ul>
+
+                <a href="mailto:singhcyberhygiene@gmail.com?subject=Continuous%20Protection%20Enquiry" class="btn btn-secondary">Stay Secure</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHAT'S IN EACH SERVICE — DETAILED BREAKDOWN -->
+<section style="background: var(--light);">
+    <div class="container">
+        <h2 class="section-title">Full Service Details</h2>
+
+        <div class="package-breakdown">
+            <div class="service-block">
+                <h4>💻 Web & Software Development</h4>
+                <p style="margin-bottom: 12px; font-size: 0.95rem;">Build your professional digital home — fast, secure, and beautiful.</p>
+                <ul>
+                    <li>Custom design matching your brand</li>
+                    <li>Responsive across all devices</li>
+                    <li>Fast loading & clean code</li>
+                    <li>SEO-friendly structure</li>
+                    <li>Content management guidance</li>
+                    <li>Domain & hosting setup help</li>
+                </ul>
+            </div>
+
+            <div class="service-block">
+                <h4>🛡️ Cybersecurity & Threat Hunting</h4>
+                <p style="margin-bottom: 12px; font-size: 0.95rem;">Find and fix vulnerabilities before attackers do.</p>
+                <ul>
+                    <li>Comprehensive system audit</li>
+                    <li>Vulnerability scanning & report</li>
+                    <li>Security configuration review</li>
+                    <li>Threat detection monitoring</li>
+                    <li>Staff security awareness guidance</li>
+                    <li>Incident response planning</li>
+                </ul>
+            </div>
+
+            <div class="service-block">
+                <h4>🔐 GDPR & Data Protection</h4>
+                <p style="margin-bottom: 12px; font-size: 0.95rem;">Fully align with UK law — protect your clients & reputation.</p>
+                <ul>
+                    <li>GDPR gap analysis & compliance review</li>
+                    <li>Privacy & cookie policy documents</li>
+                    <li>Data processing record setup</li>
+                    <li>Consent & form compliance</li>
+                    <li>Data breach procedure guidance</li>
+                    <li>Ongoing compliance support</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+    <h2>Ready to Secure & Grow Your Business?</h2>
+    <p style="opacity: 0.9; max-width: 600px; margin: 0 auto;">Every business deserves professional protection and a strong online presence. Let's build yours.</p>
+    <p style="margin-top: 15px; font-size: 1.1rem;"><strong>Email:</strong> singhcyberhygiene@gmail.com</p>
+    <p><strong>Based in Birmingham • Serving UK Businesses Nationwide</strong></p>
+    <a href="mailto:singhcyberhygiene@gmail.com" class="cta-btn">Start Your Project</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Singh Cyber Hygiene • Web Development • Cybersecurity • GDPR Compliance • UK Registered</p>
+</footer>
+
+</body>
+</html>

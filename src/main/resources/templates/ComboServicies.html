@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Singh Cyber Hygiene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            --brand: #0F6B6B;
+            --brand-dark: #0A4A4A;
+            --brand-light: #149090;
+            --light: #F2F7F7;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --white: #FFFFFF;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #FAFAFA;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Base */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--brand);
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: var(--brand-light);
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 35px 28px;
+            box-shadow: 0 4px 16px rgba(15, 107, 107, 0.08);
+            border-top: 4px solid var(--brand);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 24px rgba(15, 107, 107, 0.15);
+        }
+
+        .service-card h3 {
+            color: var(--brand);
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card ul li {
+            padding: 6px 0;
+            border-bottom: 1px solid #F0F0F0;
+            color: var(--dark);
+        }
+
+        .service-card ul li::before {
+            content: '✓ ';
+            color: var(--brand);
+            font-weight: bold;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.featured {
+            border: 3px solid var(--brand);
+            transform: scale(1.03);
+        }
+
+        .price-card.featured .badge {
+            position: absolute;
+            top: 22px;
+            right: -43px;
+            background: var(--brand);
+            color: white;
+            padding: 6px 35px;
+            font-size: 0.85rem;
+            transform: rotate(45deg);
+        }
+
+        .price-card h3 {
+            font-size: 1.4rem;
+            color: var(--brand);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 15px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: normal;
+        }
+
+        .price-details {
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .price-details li {
+            padding: 10px 0;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .payment-plan {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.92rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--brand);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--brand-dark);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--brand);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: white;
+            color: var(--brand);
+            padding: 14px 36px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .cta-btn:hover {
+            background: #F0F0F0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="page-header">
+    <div class="container">
+        <h1>Singh Cyber Hygiene</h1>
+        <p>Expert Web Development • Cybersecurity • Data Protection for UK Businesses</p>
+    </div>
+</header>
+
+<!-- Services Section -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Our Professional Services</h2>
+
+        <div class="services-grid">
+
+            <!-- Web & Software Development -->
+            <div class="service-card">
+                <h3>💻 Web & Software Development</h3>
+                <p>Custom-built, responsive, and secure digital solutions tailored to your business needs.</p>
+                <ul>
+                    <li>Professional website design & development</li>
+                    <li>Fully responsive — mobile, tablet & desktop ready</li>
+                    <li>E-commerce & business web applications</li>
+                    <li>Custom software & backend systems</li>
+                    <li>SEO-optimised & fast-loading architecture</li>
+                    <li>Content management & easy-to-update systems</li>
+                </ul>
+            </div>
+
+            <!-- Cybersecurity Services -->
+            <div class="service-card">
+                <h3>🛡️ Cybersecurity & Threat Hunting</h3>
+                <p>Proactive protection for your business from evolving digital threats.</p>
+                <ul>
+                    <li>Comprehensive threat detection & monitoring</li>
+                    <li>Vulnerability assessment & security audit</li>
+                    <li>Network & infrastructure protection</li>
+                    <li>Real-time threat hunting & incident response</li>
+                    <li>Security best practices & staff guidance</li>
+                    <li>Continuous monitoring plans available</li>
+                </ul>
+            </div>
+
+            <!-- GDPR & Data Protection -->
+            <div class="service-card">
+                <h3>🔐 GDPR Compliance & Data Protection</h3>
+                <p>Full alignment with UK data laws — protect your clients and your reputation.</p>
+                <ul>
+                    <li>Complete GDPR compliance review & setup</li>
+                    <li>Privacy policies, statements & legal documentation</li>
+                    <li>Data mapping & consent management systems</li>
+                    <li>Client data protection protocols</li>
+                    <li>Compliance audit & gap analysis</li>
+                    <li>Ongoing compliance support</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section">
+    <div class="container">
+        <h2 class="section-title">Transparent Pricing</h2>
+
+        <div class="pricing-grid">
+
+            <!-- Single Service -->
+            <div class="price-card">
+                <h3>Individual Service</h3>
+                <p>Focused solution for specific needs</p>
+                <div class="price">£140<span> / per service</span></div>
+                <ul class="price-details">
+                    <li>✅ Choose one service area</li>
+                    <li>✅ 1-to-1 consultation included</li>
+                    <li>✅ Final report or delivery</li>
+                    <li>✅ 1 round of revisions</li>
+                    <li style="color:#999;">— No combined coverage</li>
+                </ul>
+                <a href="/contact" class="btn">Select Service</a>
+            </div>
+
+            <!-- Complete Package — FEATURED -->
+            <div class="price-card featured">
+                <span class="badge">MOST POPULAR</span>
+                <h3>Complete Cyber Protection</h3>
+                <p>All 3 core services — fully covered</p>
+                <div class="price">£555<span> one-off project</span></div>
+                <ul class="price-details">
+                    <li>✅ Full Web Development</li>
+                    <li>✅ Cybersecurity & Threat Hunting</li>
+                    <li>✅ Full GDPR Compliance & Data Protection</li>
+                    <li>✅ Delivered within 2 weeks</li>
+                    <li>✅ Final delivery & handover</li>
+                </ul>
+                <div class="payment-plan">
+                    <strong>Payment Plan:</strong><br>
+                    30% Deposit to Start • 40% Due Week 2 • 30% Due on Completion<br>
+                    <small>Pay by card or bank transfer</small>
+                </div>
+                <a href="/contact" class="btn">Get Started</a>
+            </div>
+
+            <!-- Ongoing Support -->
+            <div class="price-card">
+                <h3>Continuous Security</h3>
+                <p>Always-on protection & support</p>
+                <div class="price">£85<span> / month</span></div>
+                <ul class="price-details">
+                    <li>✅ Everything in Complete Package</li>
+                    <li>✅ 24/7 ongoing monitoring</li>
+                    <li>✅ Monthly security reports</li>
+                    <li>✅ Priority email support</li>
+                    <li>✅ Compliance updates as laws change</li>
+                </ul>
+                <a href="/contact" class="btn">Stay Protected</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- What's Included Detail -->
+<section>
+    <div class="container">
+        <h2 class="section-title">What’s Included in £555 Package</h2>
+        <div style="background:white; padding:35px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.05);">
+            <h3 style="color:#0F6B6B; margin-bottom:20px;">Complete Cyber Protection — Full Breakdown</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:25px;">
+                <div>
+                    <h4 style="color:#0F6B6B; margin-bottom:10px;">Phase 1 — Week 1</h4>
+                    <p>• Requirements gathering & design<br>
+                        • Website structure & security audit<br>
+                        • GDPR framework setup<br>
+                        • First progress review</p>
+                </div>
+                <div>
+                    <h4 style="color:#0F6B6B; margin-bottom:10px;">Phase 2 — Week 2</h4>
+                    <p>• Development & implementation<br>
+                        • Threat hunting & vulnerability checks<br>
+                        • Compliance finalisation<br>
+                        • Testing & approval</p>
+                </div>
+                <div>
+                    <h4 style="color:#0F6B6B; margin-bottom:10px;">Phase 3 — Completion</h4>
+                    <p>• Final delivery & handover<br>
+                        • Training & guidance notes<br>
+                        • Support window included<br>
+                        • Ready to go live</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / Contact -->
+<section class="cta-section" id="contact">
+    <h2>Ready to Secure & Grow Your Business?</h2>
+    <p style="font-size:1.1rem; opacity:0.9; margin-bottom:10px;">Let’s discuss your needs — no obligation, just honest professional advice.</p>
+    <p><strong>Email:</strong> singhcyberhygiene@gmail.com</p>
+    <p><strong>Location:</strong> Birmingham, United Kingdom • Serving businesses nationwide</p>
+    <a href="mailto:singhcyberhygiene@gmail.com" class="cta-btn">Email Us Today</a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Singh Cyber Hygiene • Web Development • Cybersecurity • GDPR Compliance • UK Registered</p>
+</footer>
+
+</body>
+</html>
